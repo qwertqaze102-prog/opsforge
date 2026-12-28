@@ -64,6 +64,16 @@ docker compose up -d --build
 curl -H 'X-API-Key: dev-secret-key' http://127.0.0.1:8080/api/v1/hosts
 ```
 
+## Container images & signature verification
+
+Release builds publish multi-arch images (`linux/amd64`, `linux/arm64`) for `opsforge-api` and `opsforge-worker` to GHCR signed with keyless Sigstore `cosign`:
+
+```bash
+cosign verify ghcr.io/qwertqaze102-prog/opsforge-api:v1.0.0 \
+  --certificate-identity-regexp='^https://github\.com/qwertqaze102-prog/opsforge/' \
+  --certificate-oidc-issuer='https://token.actions.githubusercontent.com'
+```
+
 ## API examples
 
 ```bash
