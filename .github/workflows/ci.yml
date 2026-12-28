@@ -14,8 +14,21 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Syntax check
-        run: python -m compileall -q opsforge tests
+        run: |
+          pip install -r requirements.txt
+          pip install ruff
+      - name: Lint and syntax check
+        run: |
+          ruff check --select E9,F63,F7,F82 opsforge tests
+          python -m compileall -q opsforge tests
       - name: Run tests
         run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build API and Worker images
+        run: |
+          docker build -f deploy/Dockerfile.api -t opsforge-api:ci .
+          docker build -f deploy/Dockerfile.worker -t opsforge-worker:ci .
