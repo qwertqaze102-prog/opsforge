@@ -2,4 +2,4 @@ flask==3.0.3
 redis==5.2.0
 requests==2.32.3
 prometheus-client==0.21.0
-pytest==8.3.3
+pytest==9.2.0
