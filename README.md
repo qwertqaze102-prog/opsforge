@@ -6,6 +6,8 @@
 
 Internal operations platform for infrastructure teams. Manage host inventory, HTTP health checks, maintenance jobs, audit history, and Prometheus metrics from a single service.
 
+![OpsForge architecture](assets/architecture.svg)
+
 ## Architecture
 
 ```mermaid
